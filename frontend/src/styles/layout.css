@@ -1,0 +1,98 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 60px;
+  padding: 12px 24px;
+
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.app-header__icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.app-header__title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  padding: 20px 24px;
+}
+
+.tickets-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+
+  margin-bottom: 8px;
+}
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: var(--spacing-md);
+  }
+
+  .app-header {
+    min-height: 52px;
+    padding: 10px 16px;
+    gap: var(--spacing-sm);
+  }
+
+  .app-header__title {
+    font-size: 20px;
+  }
+
+  .app-header__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+}

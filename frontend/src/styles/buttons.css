@@ -1,0 +1,73 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+
+  min-height: 42px;
+  padding: 8px 20px;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition: background-color 0.15s ease;
+}
+
+.button--primary {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.button--secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: var(--color-background);
+}
+
+.button--danger {
+  background-color: var(--color-danger);
+  color: var(--color-surface);
+}
+
+.button--danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.button--danger:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.create-ticket-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}

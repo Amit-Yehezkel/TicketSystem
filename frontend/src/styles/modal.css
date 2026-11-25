@@ -1,0 +1,311 @@
+/* Shared modal styles */
+
+.create-ticket-modal,
+.delete-ticket-modal {
+  width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow-y: auto;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  box-shadow: var(--shadow-dropdown);
+}
+
+.create-ticket-modal::backdrop,
+.delete-ticket-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+/* Create ticket modal */
+
+.create-ticket-modal {
+  max-width: 850px;
+  padding: var(--spacing-xl);
+}
+
+/* Modal header */
+
+.create-ticket-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.create-ticket-modal__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.create-ticket-modal__title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.create-ticket-modal__subtitle {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* Close button */
+
+.modal-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.modal-close-button:hover:not(:disabled) {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.modal-close-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.modal-close-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Ticket form */
+
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.ticket-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.form-field label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-required {
+  color: var(--color-danger);
+}
+
+/* Form controls */
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: 16px;
+  text-align: start;
+
+  transition: border-color 0.15s ease;
+}
+
+.form-control::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.form-control:focus {
+  border-color: var(--color-accent);
+  outline: 1px solid var(--color-accent);
+}
+
+textarea.form-control {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+select.form-control {
+  width: 240px;
+  max-width: 100%;
+  align-self: flex-start;
+
+  appearance: none;
+  padding-inline-end: 44px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101828' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 18px center;
+  background-size: 16px;
+
+  cursor: pointer;
+}
+
+.form-control:disabled {
+  background-color: var(--color-background);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Validation */
+
+.form-control--invalid {
+  border-color: var(--color-danger);
+}
+
+.form-control--invalid:focus {
+  border-color: var(--color-danger);
+  outline-color: var(--color-danger);
+}
+
+.form-field-error {
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+.ticket-form__error,
+.delete-ticket-modal__error {
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-danger-hover);
+  color: var(--color-danger);
+
+  font-size: 14px;
+}
+
+/* Form actions */
+
+.ticket-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Delete ticket modal */
+
+.delete-ticket-modal {
+  max-width: 480px;
+  padding: var(--spacing-lg);
+}
+
+.delete-ticket-modal__title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.delete-ticket-modal__description {
+  margin-top: var(--spacing-sm);
+
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.delete-ticket-modal__error {
+  margin-top: var(--spacing-md);
+}
+
+.delete-ticket-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+
+  margin-top: var(--spacing-lg);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .create-ticket-modal {
+    padding: var(--spacing-md);
+  }
+
+  .create-ticket-modal__title {
+    font-size: 21px;
+  }
+
+  .create-ticket-modal__header {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .ticket-form {
+    gap: var(--spacing-md);
+  }
+
+  .ticket-form__fields {
+    gap: var(--spacing-md);
+  }
+
+  .form-control {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  textarea.form-control {
+    min-height: 120px;
+  }
+
+  select.form-control {
+    width: 100%;
+  }
+
+  .ticket-form__actions {
+    flex-wrap: wrap;
+  }
+
+  .delete-ticket-modal {
+    padding: var(--spacing-md);
+  }
+
+  .delete-ticket-modal__title {
+    font-size: 18px;
+  }
+
+  .delete-ticket-modal__actions {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,123 @@
+.ticket-filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+
+.filter-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-control);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.filter-control:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.search-field {
+  position: relative;
+  flex: 0 1 32%;
+  min-width: 240px;
+  max-width: 480px;
+}
+
+.search-field__icon {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 20px;
+  height: 20px;
+
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.search-field__input {
+  padding-inline-start: 46px;
+  text-align: start;
+}
+
+.search-field__input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.filter-select-wrapper {
+  position: relative;
+  flex: 0 1 16%;
+  min-width: 180px;
+  max-width: 240px;
+}
+
+.filter-select {
+  appearance: none;
+  padding-inline-start: 20px;
+  padding-inline-end: 44px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.filter-select__icon {
+  position: absolute;
+  inset-inline-end: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 16px;
+  height: 16px;
+
+  color: var(--color-text);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .ticket-filters {
+    gap: var(--spacing-md);
+  }
+
+  .search-field {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .filter-select-wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-control {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .filter-select {
+    padding-inline-start: 14px;
+    padding-inline-end: 36px;
+  }
+
+  .filter-select__icon {
+    inset-inline-end: 14px;
+  }
+}

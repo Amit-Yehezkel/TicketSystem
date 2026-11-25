@@ -1,0 +1,109 @@
+@baseUrl = http://localhost:5292
+@ticketsUrl = {{baseUrl}}/api/tickets
+
+### Get all tickets
+GET {{ticketsUrl}}
+Accept: application/json
+
+### Filter by status
+GET {{ticketsUrl}}?status=Open
+Accept: application/json
+
+### Filter by priority
+GET {{ticketsUrl}}?priority=High
+Accept: application/json
+
+### Filter by status and priority
+GET {{ticketsUrl}}?status=Open&priority=High
+Accept: application/json
+
+### Create a new ticket
+# @name createTicket
+POST {{ticketsUrl}}
+Content-Type: application/json
+
+{
+    "title": "Test ticket",
+    "description": "Created using the HTTP test file.",
+    "priority": "Medium"
+}
+
+### Update the newly created ticket to InProgress
+PATCH {{ticketsUrl}}/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{
+    "status": "InProgress"
+}
+
+### Update the newly created ticket to Closed
+PATCH {{ticketsUrl}}/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{
+    "status": "Closed"
+}
+
+### Delete the newly created ticket
+DELETE {{ticketsUrl}}/{{createTicket.response.body.$.id}}
+
+### Delete the same ticket again - Expected: 404
+DELETE {{ticketsUrl}}/{{createTicket.response.body.$.id}}
+
+### Update the deleted ticket - Expected: 404
+PATCH {{ticketsUrl}}/{{createTicket.response.body.$.id}}/status
+Content-Type: application/json
+
+{
+    "status": "Open"
+}
+
+### Create ticket with empty title - Expected: 400
+POST {{ticketsUrl}}
+Content-Type: application/json
+
+{
+    "title": "",
+    "description": "Test description",
+    "priority": "High"
+}
+
+### Create ticket with empty description - Expected: 400
+POST {{ticketsUrl}}
+Content-Type: application/json
+
+{
+    "title": "Test ticket",
+    "description": "",
+    "priority": "High"
+}
+
+### Create ticket with missing priority - Expected: 400
+POST {{ticketsUrl}}
+Content-Type: application/json
+
+{
+    "title": "Test ticket",
+    "description": "Test description"
+}
+
+### Create ticket with invalid priority - Expected: 400
+POST {{ticketsUrl}}
+Content-Type: application/json
+
+{
+    "title": "Test ticket",
+    "description": "Test description",
+    "priority": "Critical"
+}
+
+### Filter by invalid status - Expected: 400
+GET {{ticketsUrl}}?status=Pending
+Accept: application/json
+
+### Delete ticket with invalid ID - Expected: 400
+DELETE {{ticketsUrl}}/0
+
+### Get OpenAPI document
+GET {{baseUrl}}/openapi/v1.json
+Accept: application/json

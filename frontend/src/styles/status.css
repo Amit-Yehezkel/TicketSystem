@@ -1,0 +1,118 @@
+.status-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: 80px;
+  min-height: 32px;
+  padding: 4px 8px;
+
+  border: none;
+  border-radius: 7px;
+
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition: filter 0.15s ease;
+}
+
+.status-select--open {
+  background-color: var(--color-status-open-bg);
+  color: var(--color-status-open-text);
+}
+
+.status-select--progress {
+  background-color: var(--color-status-progress-bg);
+  color: var(--color-status-progress-text);
+}
+
+.status-select--closed {
+  background-color: var(--color-status-closed-bg);
+  color: var(--color-status-closed-text);
+}
+
+.status-select:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.status-select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.status-select:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.status-select svg {
+  flex-shrink: 0;
+}
+
+/* Dropdown menu */
+
+.status-menu {
+  position: fixed;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  width: 140px;
+  padding: 6px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+}
+
+.status-menu__option {
+  display: block;
+
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: transparent;
+  color: var(--color-text);
+
+  font-size: 14px;
+  text-align: start;
+}
+
+.status-menu__option:hover {
+  background-color: var(--color-background);
+}
+
+.status-menu__option--selected,
+.status-menu__option--selected:hover {
+  background-color: var(--color-row-expanded);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.status-menu__option:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* Status update error */
+
+.status-action-error {
+  padding: 10px 16px;
+
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-danger-hover);
+  color: var(--color-danger);
+
+  font-size: 14px;
+}
