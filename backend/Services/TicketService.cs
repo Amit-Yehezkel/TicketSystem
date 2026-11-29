@@ -54,15 +54,6 @@ public class TicketService : ITicketService
         TicketStatus? status = null,
         TicketPriority? priority = null)
     {
-        if (status.HasValue && !Enum.IsDefined(status.Value))
-        {
-            throw new ArgumentException("Invalid status.");
-        }
-
-        if (priority.HasValue && !Enum.IsDefined(priority.Value))
-        {
-            throw new ArgumentException("Invalid priority.");
-        }
 
         var query = _context.Tickets.AsNoTracking();
 
